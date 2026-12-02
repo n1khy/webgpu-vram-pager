@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nff747/webgpu-vram-pager.git"
+    "url": "git+https://github.com/n1khy/webgpu-vram-pager.git"
   },
   "keywords": [
     "webgpu",
@@ -48,7 +48,7 @@
     "test": "tests"
   },
   "bugs": {
-    "url": "https://github.com/nff747/webgpu-vram-pager/issues"
+    "url": "https://github.com/n1khy/webgpu-vram-pager/issues"
   },
   "homepage": "https://lunarparadox.com"
 }

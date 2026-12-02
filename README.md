@@ -117,7 +117,7 @@ Defines the eviction policy (`'lru' | 'fifo' | 'adaptive'`).
 
 ## 📄 License
 
-Apache 2.0 © [nff747](https://github.com/nff747)
+Apache 2.0 © [n1khy](https://github.com/n1khy)
 
 
 ## 📊 Hardware Benchmarks & LLM Quantization Profiles
@@ -133,10 +133,10 @@ Evaluated on **Apple M2 Max (38-Core GPU, 96GB Unified RAM, macOS 15.1)** and **
 
 ### Reproduce via CLI
 ```bash
-git clone https://github.com/nff747/webgpu-vram-pager.git && cd webgpu-vram-pager
+git clone https://github.com/n1khy/webgpu-vram-pager.git && cd webgpu-vram-pager
 npm install && npm run bench:vram
 ```
 
 ---
 
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by nff747.*
+*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
