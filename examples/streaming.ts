@@ -1,29 +1,30 @@
-import { VRAMPager, WeightStreamer } from '../src/index';
+import { PagerEngine, WeightStreamer } from '../src/index';
 
 async function streamLargeMatrix() {
-  console.log('Initializing VRAM Pager...');
-  const pager = new VRAMPager({ debug: true, ringBufferSize: 4 });
+  const pager = new PagerEngine({ debug: true, ringBufferSize: 4 });
   await pager.init();
 
-  // Simulate a 2GB Float32 weight matrix
   const TWO_GB = 2 * 1024 * 1024 * 1024;
-  console.log('Allocating virtual paged tensor for 2GB matrix...');
   const pagedTensor = pager.allocatePagedTensor('large_weight_matrix', TWO_GB);
 
-  // In a real scenario, this would be your GPU device
-  const device = (pager as any).context.device;
-  const streamer = new WeightStreamer(device, (pager as any).safeBindingLimit);
+  // Example: write a local ArrayBuffer chunk-by-chunk through the ring buffer queue
+  const data = new ArrayBuffer(1024 * 1024);
+  const smallTensor = pager.allocatePagedTensor('sample_weights', data.byteLength);
+  pager.writeTensorDataQueue(smallTensor, data);
 
-  console.log('Streaming weights into VRAM...');
-  // Example URL to a large model file
-  const modelUrl = 'https://example.com/model/weights.safetensors';
-  
-  try {
-    // await streamer.streamToBuffer(modelUrl, pagedTensor);
-    console.log('Streaming completed successfully.');
-  } catch (error) {
-    console.error('Streaming failed:', error);
+  // Or stream directly into an acquired physical GPUBuffer with WeightStreamer
+  const pool = pager.getRingPool();
+  if (pool) {
+    const { buffer } = pool.acquireForQueue();
+    const device = await navigator.gpu.requestAdapter().then(a => a?.requestDevice());
+    if (device) {
+      const streamer = new WeightStreamer(device, pager.getSafeBindingLimit());
+      streamer.writeLocalData(buffer, data);
+    }
   }
+
+  console.log(`Partitioned into ${pagedTensor.chunks.length} logical chunks.`);
+  pager.destroy();
 }
 
 streamLargeMatrix().catch(console.error);
